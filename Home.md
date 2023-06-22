@@ -10,5 +10,9 @@ Although we initially focused on simplicity, as the product evolved, we embraced
 
 **_- Mohammed Jawed (MD)_**
 
-`[[ArkThor An OverView]]`
-`[[ChildPage]]`
+# ArkThor in Simple Words
+The development of the ArkThor product was driven by the recognition of the vital importance of understanding Command and Control (C2) communications employed by attackers in the realm of cybersecurity. C2 communication serves as a prevalent technique utilized by malicious actors to exert control over compromised hosts and pilfer sensitive information. Accurate identification and categorization of network threats arising from C2 communication play a pivotal role in the prevention and mitigation of cyber attacks.
+
+This project specifically delves into the networking aspect of C2 communicating malwares, delving into the intricate details of network packets and undertaking the task of classifying threats based on the distinct communication patterns employed by various malware families. By thoroughly analyzing and parsing network packets, the ArkThor product endeavors to provide a comprehensive understanding of the threat landscape, facilitating proactive measures against cyber attacks.
+
+![Logo](https://github.com/JawedCIA/ArkThor/assets/16477789/6dda5546-34a2-49f9-b515-775d4975d5c6)
