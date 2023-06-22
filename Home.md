@@ -33,3 +33,35 @@ The development of the ArkThor product was driven by the recognition of the vita
 This project specifically delves into the networking aspect of C2 communicating malwares, delving into the intricate details of network packets and undertaking the task of classifying threats based on the distinct communication patterns employed by various malware families. By thoroughly analyzing and parsing network packets, the ArkThor product endeavors to provide a comprehensive understanding of the threat landscape, facilitating proactive measures against cyber attacks.
 
 ![Logo](https://github.com/JawedCIA/ArkThor/assets/16477789/6dda5546-34a2-49f9-b515-775d4975d5c6)
+
+# Executive Summary
+The objective of the project is to classify network risks by examining the interaction between Command-and-Control (C2) and the compromised host within a company using either real-time pcap or archived pcap files. Analyzing the hazards identified within a corporate setting will enable the information security team to evaluate the influence of the threat on the organization's overall security stance.
+
+The Core engine of this Project consists of three independent modules - Packet Processing, Rule Parser, and Rule Authoring - that work together to provide threat categorization by analyzing the C2 communication patterns and categorize the network threat into various categories such as BOKBOT,  IcedID, Graftor, STRRAT, Cobalt Strike etc. 
+
+It includes a user-friendly interface built on ASP.NET Core and Bootstrap, making it easy for organizations to visualize and analyze their security data. The product also includes various APIs and a SQLite database, allowing for flexibility and scalability.
+	
+This Project is available for free on Github and DockerHub. Download and use it to grow and enhance your security infrastructure, and be sure to provide feedback to help the product evolve and improve over time. With ArkThor, you can take your organization's cybersecurity to the next level.
+
+The project's outcome will provide valuable insights into the network threat landscape and help organizations take proactive measures to prevent and mitigate cyber-attacks.
+
+In addition, the product is containerized, including the UI, APIs, core engine, and RabbitMQ. This allows for easy deployment and use in any organization.
+
+# Features and Contributions of ArkThor
+ArkThor is an innovative threat categorization tool that offers a range of advanced features designed to improve threat detection capabilities and enhance overall cybersecurity infrastructure. ArkThor is available for free on Github and DockerHub.
+
+Here are some of the key features and contributions of ArkThor:
+
+1. **Threat Categorization Based on C2 Communication:** ArkThor is designed to categorize threats based on Command-and-Control (C2) communication in archived or live stream Pcap files. This allows the system to categorize the network threat into various categories, including BOKBOT, IcedID, Graftor, STRRAT, Cobalt Strike, and more. The core engine of ArkThor consists of three independent modules - Packet Processing, Rule Parser, and Rule Authoring - that work together to provide a comprehensive threat categorization engine. This approach provides organizations with a more accurate and effective way to detect and respond to cyber threats.
+
+1. **Three Distinct Layers:** ArkThor is built with three distinct layers that enable organizations to identify and mitigate threats before they cause damage. The presentation layer provides end-users with a comprehensive set of information, enabling them to gain valuable insights into the threat landscape and take proactive measures to prevent and mitigate cyber-attacks. The middle layer consists of APIs, a database, and a message broker that work together to connect the outside world to the core layer. Finally, the core layer includes three independent modules, namely Packet Processing, Rule Parser, and Rule Authoring, that analyze the Pcap file based on C2 communication.
+
+1. **User-Friendly Interface:** ArkThor includes a user-friendly interface that provides a simple and intuitive way for users to interact with the system. The interface offers various views and visualizations that enable users to quickly identify threats and take appropriate action.
+
+1. **Flexible and Scalable:** ArkThor includes various APIs that provide flexibility and scalability to organizations of all sizes. The system can be easily integrated into existing infrastructures, allowing organizations to customize the tool to meet their specific needs.
+
+1. **Containerization and Microservice Architecture:** ArkThor is built with containerization and microservice architecture that enables it to be easily deployed and used as a plug-and-analyze solution in any organization. The containerization also allows the system to be easily updated and maintained, ensuring that it remains up-to-date and effective.
+
+1. **Machine Learning Integration:** In the future, ArkThor aims to integrate a Machine Learning model to train the core module, further enhancing the threat categorization engine's accuracy and effectiveness. This feature will enable the system to learn from past incidents and adapt to new threats in real-time.
+
+The contributions of ArkThor to the field of cybersecurity are significant. The tool provides organizations with an advanced system for improving their threat detection capabilities and overall security posture. By categorizing threats based on C2 communication, ArkThor enables organizations to better understand the nature of the threat and take appropriate action. Additionally, the system's flexibility and scalability make it a valuable tool for organizations of all sizes, from small businesses to large enterprises. Overall, ArkThor is a powerful solution to the challenges of threat categorization in today's digital world.
