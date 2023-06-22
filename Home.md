@@ -65,3 +65,24 @@ Here are some of the key features and contributions of ArkThor:
 1. **Machine Learning Integration:** In the future, ArkThor aims to integrate a Machine Learning model to train the core module, further enhancing the threat categorization engine's accuracy and effectiveness. This feature will enable the system to learn from past incidents and adapt to new threats in real-time.
 
 The contributions of ArkThor to the field of cybersecurity are significant. The tool provides organizations with an advanced system for improving their threat detection capabilities and overall security posture. By categorizing threats based on C2 communication, ArkThor enables organizations to better understand the nature of the threat and take appropriate action. Additionally, the system's flexibility and scalability make it a valuable tool for organizations of all sizes, from small businesses to large enterprises. Overall, ArkThor is a powerful solution to the challenges of threat categorization in today's digital world.
+
+# Methodology
+**The ArkThor product is built using the following methodology:**
+<img width="830" alt="(1) ArkThor-Layer" src="https://github.com/JawedCIA/ArkThor/assets/16477789/e0bd50e6-4a1b-4314-a6aa-cd279de8dad3">
+1. **Core Engine Development:** The first step in the development process was to create the Core Engine. This involved designing and building three independent modules – Packet Processing, Rule Parser, and Rule Authoring. The Packet Processing module uses Scapy, an opensource library, to process packets. The Rule Parser module loads the ArkThor format rules and matches them with the output of the Packet Processing module. The Rule Authoring module contains rule components that can convert open-source rules or human-authored rules.
+
+1. **UI Development:** The user interface (UI) of the product is built using Asp DotNet Core, Javascript and Bootstrap. The UI includes a dashboard, various pages for displaying analysis results, and a measurement page that shows valuable KPIs in the form of pie charts, bar graphs, and knobs.
+
+1. **API Development:** To provide flexibility and scalability, the product includes various APIs. These APIs allow users to interact with the product programmatically and access the data in the product's SQLite database.
+
+1. **Database Management:** The product uses a SQLite database to store analysis records, configuration settings, and other data. The database is managed using SQLite commands and queries.
+
+1. **Message Queue Integration:** The product uses RabbitMQ, a message queue system, to handle communication between different modules and components. This allows for efficient and reliable communication between different parts of the product.
+
+1. **Containerization:** The product has been containerized using Docker, making it easy to deploy and use in any organization.
+
+1. **Testing and Deployment:** The product is tested thoroughly to ensure that it meets the requirements and works as expected. It is then deployed to the production environment using Docker, which allows for easy deployment and management of the product.
+
+1. **Machine Learning:** In the future, we will collect a dataset of labeled network traffic that includes various types of threats by using public datasets and creating our own by collecting traffic from the C3i network and labeling it based on the threat type. After obtaining the labeled dataset, we will train a machine learning model using one of the available algorithms, such as decision trees, random forests, or neural networks. The trained model will be integrated into ArkThor's core engine, allowing it to categorize threats using both rule-based and machine learning-based methods. 
+
+When a new network packet is captured, ArkThor's packet processing module will extract relevant features from the packet and send it to the rule parser. The rule parser will then apply the predefined rules and the machine learning model to categorize the threat. The categorization result will be passed to the APIs and then to the user interface, where it can be displayed and analyzed.
