@@ -9,3 +9,5 @@ The name "**ArkThor**" was meticulously chosen to capture the essence of the pro
 Although we initially focused on simplicity, as the product evolved, we embraced the opportunity to introduce new features and enhancements to ArkThor. We remain open to receiving suggestions and feedback, and encourage you to reach out to us via email at [arkthor.help@gmail.com](mailto:**arkthor.help@gmail.com**). Your input is highly valued as we strive to continually improve the ArkThor experience.
 
 **_- Mohammed Jawed (MD)_**
+
+`[[ArkThor An OverView]]`
