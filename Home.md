@@ -1,5 +1,22 @@
-# Just Few Words before deep dive
+***
+Table of Contents
+ * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
+   * Origin of ArkThor
+   * ArkThor in Simple Words
+***
 
+
+# ArkThor
+In today's digital world, network security is of utmost importance. Cyber-attacks are becoming more sophisticated and complex, making it increasingly difficult to detect and prevent them. Command-and-Control (C2) communication is a common technique used by attackers to control infected hosts and steal sensitive information. Therefore, it is crucial to identify and categorize network threats accurately to prevent and mitigate cyber-attacks. However, traditional methods of threat categorization are often insufficient in identifying and classifying these communications. This capstone project aims to develop a threat categorization tool based on C2 communication in archived/live stream Pcap files that can help organizations more effectively detect and respond to cyber threats. The resulting tool, ArkThor, represents safety and strength and is a cutting-edge threat categorization engine designed to empower organizations to stay ahead of emerging threats in the cybersecurity landscape.
+
+ArkThor is comprised of three distinct layers, including the Presentation Layer, Middle Layer, and Core Layer, based on the analysis of C2 communication in Pcap files. The tool includes a user-friendly interface, various APIs for flexibility and scalability, and a SQLite database for data storage. The heart of ArkThor is the CORE Engine, which is responsible for analyzing the Pcap file for threat categorization. The CORE Engine includes three independent modules, including Packet Processing, Rule Parser, and Rule Authoring modules.
+
+Additionally, the use of RabbitMQ in ArkThor allows for reliable communication between different components, making it a powerful tool for organizations of all sizes. The containerization of all components makes ArkThor easily deployable, with a microservice architecture that allows it to be used as a plug-and-analyze solution in any organization. The future work includes the integration of a Machine Learning model to train the core module, further enhancing the threat categorization engine's accuracy and effectiveness. Overall, ArkThor is a valuable tool for organizations looking to improve their threat categorization capabilities and enhance their overall cybersecurity infrastructure. It has been developed with the motto of “Organizations don’t buy products; they buy solutions to their problems”.
+
+Key Words: _Cybersecurity, Threat categorization, Command-and-Control (C2) communication, Pcap files, Network security, Cyber-attacks, Threat detection, Threat mitigation, ArkThor, CORE Engine, Packet Processing, Rule Parser, Rule Authoring, Machine Learning, Microservice architecture, RabbitMQ, User interface, APIs, SQLite database, Containerization, Scapy, Python, rule-engine._
+
+
+# Origin of ArkThor
 The ArkThor product had a unique origin story, diverging from the conventional garage or basement narratives often associated with product development. Instead, its inception took place during the CSCD (Advanced Certification Program in Cyber Security and Cyber Defense) program, a capstone project organized by IIT-Kanpur in collaboration with Talent Sprint between 2022 and 2023.
 
 At the project's outset, I (**Mohammed, Jawed**) and **Sriram P** generated some initial ideas. However, it was through the invaluable guidance and feedback of our exceptional mentors, namely **Prof. Anand Handa** and **Nitish Kumar**, that we were able to continuously refine and augment our product. Additionally, **Prof. Sandeep Shukla's** timely suggestions proved instrumental in shaping the direction of ArkThor, as we incorporated additional features and functionalities, gradually transforming our nascent concepts into a comprehensive and fully-fledged product.
