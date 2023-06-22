@@ -1,8 +1,8 @@
 ***
 Table of Contents
  * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
-   * Origin of ArkThor
-   * ArkThor in Simple Words
+   * [Origin of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#origin-of-arkthor)
+   * [ArkThor in Simple Words](https://github.com/JawedCIA/ArkThor/wiki#arkthor-in-simple-words)
 ***
 
 
