@@ -215,3 +215,29 @@ The ArkThor tool engines can be freely accessed and utilized as a product throug
 
 # Deep Dive into ArkThor Core Engine Configuration file (config.json)
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/21978e91-2977-47ca-a26b-92b7b583b4f5)
+* **"watcher"**: This section configures the file watcher functionality.
+
+  * **"watch-folder"**: Specifies the folder where ArkThor will monitor for new files to analyze. In this case, it is set to "UploadedFiles".
+  * **"watch-delay"**: Defines the delay (in seconds) between each check for new files.
+* **"debugmode"**: When set to "true", enables the debug mode for ArkThor, allowing for more detailed logging and debugging information.
+
+* **"deleteprocessed"**: If set to "true", ArkThor will automatically delete processed files after analysis.
+
+* **"arkthor"**: This section contains configuration options related to ArkThor's integration with other components.
+
+  * **"usearkthorapi"**: When set to "true", ArkThor utilizes the ArkThor API for specific functionalities.
+  * **"userabbitmq"**: If set to "true", ArkThor employs RabbitMQ for message queueing and communication.
+  * **"rabbitmqhost"**: Specifies the hostname of the RabbitMQ server, in this case, "rabbitmq".
+  * **"apibaseurl"**: Defines the base URL of the ArkThor API, set to "http://arkthorapi/".
+* **"update_ip2asn"**: When set to "true", ArkThor will update the IP-to-ASN database.
+
+* **"filename_ip2asn"**: Specifies the name of the IP-to-ASN database file, set to "ipasn.sqlite3".
+
+* **"multithreaded_rules_processing"**: If set to "true", ArkThor will utilize multiple threads for processing rules, improving performance.
+
+* **"run_rules_on_processed_pcap"**: When set to "true", ArkThor applies rules to already processed PCAP files.
+
+* **"threatfox_rule_update_from_Date"** and 
+* **"threatfox_rule_update_to_Date"**: Define the start and end dates for updating rules from ThreatFox, a threat intelligence platform.
+
+These configuration settings allow customization and control over various aspects of ArkThor's behavior and integration with external components, ensuring optimal performance and functionality for the tool.
