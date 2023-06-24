@@ -108,7 +108,16 @@ When a new network packet is captured, ArkThor's packet processing module will e
 Above command will bring Multiple containers into existence, which includes ArkthorUI, ArkThorAPI and 3 containers of ArkThorCore engine. 
 As show in below screenshot.
 
-Moreover it will create a dedicated nwarkthor network of driver type "bridge", to allow cross container(ArkThor Engine) communication.<br/>
+* Containers:
+  * ArkthorUI (1 container): This container is for the user interface of the ArkThor application.
+  * ArkThorAPI (1 container): This container is for the API component of the ArkThor application.
+  * ArkThorCore (3 containers): These containers represent instances of the ArkThorCore engine. 
+  * rabitmq (1 container): This container is for the communication between ArkThor API and ArkThor core engine.
+* Network:
+  * nwarkthor: This is the name of the network being created.
+  * Driver type "bridge": This indicates that the network is of type "bridge," which allows containers within the network to communicate with each other.
+   <br/>
+
 **3. Access ArkThor UI**
    <br/>In the browser type [http://localhost:24297](http://localhost:24297) and hit enter
 <br/><br/>if you see below ArkThor Home, blah! ArkThor is UP and ready to perform Analysis of PCAP file, just drag and drop any archived pcap file on upload section of dashboard to start Analysis.
