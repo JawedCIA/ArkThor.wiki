@@ -102,7 +102,7 @@ When a new network packet is captured, ArkThor's packet processing module will e
 #### With Out Proxy
 **1. Get Docker Compose File to local host machine (With Default Configuration and Settings)**
    <br/> `curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`
-**2. Run DockerCompose.yml file to bring ArkThor Product in live**
+<br/>**2. Run DockerCompose.yml file to bring ArkThor Product in live**
    <br/>`docker-compose -f DockerCompose.yml up -d`<br/>
 
 Above command will bring Multiple containers into existence, which includes ArkthorUI, ArkThorAPI and 3 containers of ArkThorCore engine. 
