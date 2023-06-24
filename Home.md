@@ -120,4 +120,49 @@ As show in below screenshot.
 
 **3. Access ArkThor UI**
    <br/>In the browser type [http://localhost:24297](http://localhost:24297) and hit enter
-<br/><br/>if you see below ArkThor Home, blah! ArkThor is UP and ready to perform Analysis of PCAP file, just drag and drop any archived pcap file on upload section of dashboard to start Analysis.
+<br/><br/>When you access the ArkThor Home page below, you'll find that ArkThor is up and running, fully prepared to perform comprehensive analysis of PCAP files. To initiate an analysis, simply navigate to the dashboard and effortlessly drag and drop any archived PCAP file into the designated upload section. Our advanced analysis engine will promptly process the file, providing you with valuable insights and detailed analysis of the captured network traffic.
+
+### Deep Dive into DockerCompose.yml file
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/f7f17bf5-56e8-4ba5-878d-199b5764f9f8)
+* The above snippet defines a service named **arkthorui** that runs the ArkThor user interface container.
+* It pulls the latest image from the arkthor/arkthor-ui repository.
+* The container will restart automatically if it fails.
+* It depends on the arkthorapi service and maps port 80 inside the container to port 24297 on the host machine and 
+* It connects to the nwarkthor network.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/d3a43b66-edcd-42eb-b115-16a8efa16709)
+* The **arkthorapi** service runs the ArkThor API container. 
+* It uses the latest image from the **arkthor/arkthor-api** repository. 
+* The container restarts automatically if it fails. 
+* It depends on the rabbitmq service. 
+* Port 80 inside the container is mapped to port 33900 on the host machine.
+* It also mounts two volumes, AnalysesFiles and Database, to specific paths inside the container
+  * **AnalysesFiles**: Uploaded PCAP files will get recreated under this folder so that CORE Engine can access this mapped volume for Analysis.
+  * **Database**: This mount volume include ArkThor SQLite (ArkThor.db) to persist data
+* It connects to the nwarkthor network. <br/>
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/173fe62e-fb94-4079-9390-ea142ecb92f7)
+* The arkthorcore service runs the ArkThor Core engine container. 
+* It uses the latest image from the arkthor/arkthor-core repository. 
+* The container restarts automatically if it fails. 
+* It is deployed with three replicas. 
+* It depends on both the arkthorapi and rabbitmq services. 
+* It mounts three volumes, AnalysesFiles, ArkThorRule, and ArkthorCoreConfig, to specific paths inside the container.
+  * **AnalysesFiles**: Uploaded PCAP files will get recreated under this folder so that CORE Engine can access this mapped volume for Analysis
+  * **ArkThorRule**: This mounted volume will contents all Analysis Threat Fox Rule files and it will shared by all instances of arkthorcore containers.
+  * **ArkthorCoreConfig**: This mount volume include configuration file(config.json) for arkthor core engine, Users have the flexibility to customize configuration values according to their requirements in order to exert control over the core engine. To ensure that the modifications made in the configuration file are reflected, it is necessary to update the configuration of the arkthorcore service accordingly. <br/>**Use below command to restart ArkthorCore service** after modification/update of config.json.
+  <br/> `docker-compose -f DockerCompose_local.yml restart arkthorcore`
+* It connects to the nwarkthor network.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/1625b3a7-28f0-4140-bd7d-bf6eb43f8a74)
+
+* The rabbitmq service runs the RabbitMQ container with version 3.12 and includes the management plugin. 
+* The container restarts automatically if it fails and is assigned the container name "rabbitmq." 
+* Port 15672 inside the container is mapped to port 15672 on the host machine. 
+* It connects to the nwarkthor network.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/e7fc7b58-38f1-4dc2-a282-ad068d1fee13)
+
+The above section defines the volumes and network for the services. Four volumes are defined: **AnalysesFiles**, **Database**, **ArkThorRule**, and ArkthorCoreConfig. These volumes are used to persist data or share files between the host machine and containers. 
+<br/>The nwarkthor network is created with the name "**nwarkthor**" to allow communication between the containers.
