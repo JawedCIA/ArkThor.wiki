@@ -7,6 +7,8 @@ Table of Contents
 
 
 # ArkThor
+***
+
 In today's digital world, network security is of utmost importance. Cyber-attacks are becoming more sophisticated and complex, making it increasingly difficult to detect and prevent them. Command-and-Control (C2) communication is a common technique used by attackers to control infected hosts and steal sensitive information. Therefore, it is crucial to identify and categorize network threats accurately to prevent and mitigate cyber-attacks. However, traditional methods of threat categorization are often insufficient in identifying and classifying these communications. This capstone project aims to develop a threat categorization tool based on C2 communication in archived/live stream Pcap files that can help organizations more effectively detect and respond to cyber threats. The resulting tool, ArkThor, represents safety and strength and is a cutting-edge threat categorization engine designed to empower organizations to stay ahead of emerging threats in the cybersecurity landscape.
 
 ArkThor is comprised of three distinct layers, including the Presentation Layer, Middle Layer, and Core Layer, based on the analysis of C2 communication in Pcap files. The tool includes a user-friendly interface, various APIs for flexibility and scalability, and a SQLite database for data storage. The heart of ArkThor is the CORE Engine, which is responsible for analyzing the Pcap file for threat categorization. The CORE Engine includes three independent modules, including Packet Processing, Rule Parser, and Rule Authoring modules.
@@ -17,6 +19,8 @@ Key Words: _Cybersecurity, Threat categorization, Command-and-Control (C2) commu
 
 
 # Origin of ArkThor
+***
+
 The ArkThor product had a unique origin story, diverging from the conventional garage or basement narratives often associated with product development. Instead, its inception took place during the CSCD (Advanced Certification Program in Cyber Security and Cyber Defense) program, a capstone project organized by IIT-Kanpur in collaboration with Talent Sprint between 2022 and 2023.
 
 At the project's outset, I (**Mohammed, Jawed**) and **Sriram P** generated some initial ideas. However, it was through the invaluable guidance and feedback of our exceptional mentors, namely **Prof. Anand Handa** and **Nitish Kumar**, that we were able to continuously refine and augment our product. Additionally, **Prof. Sandeep Shukla's** timely suggestions proved instrumental in shaping the direction of ArkThor, as we incorporated additional features and functionalities, gradually transforming our nascent concepts into a comprehensive and fully-fledged product.
@@ -27,14 +31,18 @@ Although we initially focused on simplicity, as the product evolved, we embraced
 
 **_- Mohammed Jawed (MD)_**
 
-# ArkThor in Simple Words
+# ArkThor in Simple Words 
+***
+
 The development of the ArkThor product was driven by the recognition of the vital importance of understanding Command and Control (C2) communications employed by attackers in the realm of cybersecurity. C2 communication serves as a prevalent technique utilized by malicious actors to exert control over compromised hosts and pilfer sensitive information. Accurate identification and categorization of network threats arising from C2 communication play a pivotal role in the prevention and mitigation of cyber attacks.
 
 This project specifically delves into the networking aspect of C2 communicating malwares, delving into the intricate details of network packets and undertaking the task of classifying threats based on the distinct communication patterns employed by various malware families. By thoroughly analyzing and parsing network packets, the ArkThor product endeavors to provide a comprehensive understanding of the threat landscape, facilitating proactive measures against cyber attacks.
 
 ![Logo](https://github.com/JawedCIA/ArkThor/assets/16477789/6dda5546-34a2-49f9-b515-775d4975d5c6)
 
-# Executive Summary
+# Executive Summary 
+***
+
 The objective of the project is to classify network risks by examining the interaction between Command-and-Control (C2) and the compromised host within a company using either real-time pcap or archived pcap files. Analyzing the hazards identified within a corporate setting will enable the information security team to evaluate the influence of the threat on the organization's overall security stance.
 
 The Core engine of this Project consists of three independent modules - Packet Processing, Rule Parser, and Rule Authoring - that work together to provide threat categorization by analyzing the C2 communication patterns and categorize the network threat into various categories such as BOKBOT,  IcedID, Graftor, STRRAT, Cobalt Strike etc. 
@@ -47,7 +55,9 @@ The project's outcome will provide valuable insights into the network threat lan
 
 In addition, the product is containerized, including the UI, APIs, core engine, and RabbitMQ. This allows for easy deployment and use in any organization.
 
-# Features and Contributions of ArkThor
+# Features and Contributions of ArkThor 
+***
+
 ArkThor is an innovative threat categorization tool that offers a range of advanced features designed to improve threat detection capabilities and enhance overall cybersecurity infrastructure. ArkThor is available for free on Github and DockerHub.
 
 Here are some of the key features and contributions of ArkThor:
@@ -66,7 +76,9 @@ Here are some of the key features and contributions of ArkThor:
 
 The contributions of ArkThor to the field of cybersecurity are significant. The tool provides organizations with an advanced system for improving their threat detection capabilities and overall security posture. By categorizing threats based on C2 communication, ArkThor enables organizations to better understand the nature of the threat and take appropriate action. Additionally, the system's flexibility and scalability make it a valuable tool for organizations of all sizes, from small businesses to large enterprises. Overall, ArkThor is a powerful solution to the challenges of threat categorization in today's digital world.
 
-# Methodology
+# Methodology 
+***
+
 **The ArkThor product is built using the following methodology:**
 <img width="830" alt="(1) ArkThor-Layer" src="https://github.com/JawedCIA/ArkThor/assets/16477789/e0bd50e6-4a1b-4314-a6aa-cd279de8dad3">
 1. **Core Engine Development:** The first step in the development process was to create the Core Engine. This involved designing and building three independent modules – Packet Processing, Rule Parser, and Rule Authoring. The Packet Processing module uses Scapy, an opensource library, to process packets. The Rule Parser module loads the ArkThor format rules and matches them with the output of the Packet Processing module. The Rule Authoring module contains rule components that can convert open-source rules or human-authored rules.
@@ -88,6 +100,9 @@ The contributions of ArkThor to the field of cybersecurity are significant. The 
 When a new network packet is captured, ArkThor's packet processing module will extract relevant features from the packet and send it to the rule parser. The rule parser will then apply the predefined rules and the machine learning model to categorize the threat. The categorization result will be passed to the APIs and then to the user interface, where it can be displayed and analyzed.
 
 # Installation
+
+***
+
 ## Requirements
 * Host: Linux with Docker engine and Docker Compose Plugin
 * Host Resources: Analysis of PCAP files is resources intensive process but to start with 
@@ -99,7 +114,7 @@ When a new network packet is captured, ArkThor's packet processing module will e
   * [https://docs.docker.com/compose/install/linux/#install-using-the-repository](https://docs.docker.com/compose/install/linux/#install-using-the-repository)
 ## Running ArkThor Product(without SSL/TLS)
 ### Linux
-#### With Out Proxy
+#### With Out reverse Proxy
 **1. Get Docker Compose File to local host machine (With Default Configuration and Settings)**
    <br/> `curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`
 <br/>**2. Run DockerCompose.yml file to bring ArkThor Product in live**
@@ -118,11 +133,20 @@ As show in below screenshot.
   * Driver type "bridge": This indicates that the network is of type "bridge," which allows containers within the network to communicate with each other.
    <br/>
 
-**3. Access ArkThor UI**
+**3. Access ArkThor**
+   * ArkThor UI
    <br/>In the browser type [http://localhost:24297](http://localhost:24297) and hit enter
 <br/><br/>When you access the ArkThor Home page below, you'll find that ArkThor is up and running, fully prepared to perform comprehensive analysis of PCAP files. To initiate an analysis, simply navigate to the dashboard and effortlessly drag and drop any archived PCAP file into the designated upload section. Our advanced analysis engine will promptly process the file, providing you with valuable insights and detailed analysis of the captured network traffic.
+  * ArkThor API
+     <br/>http://localhost:33900
+  * RabbitMQ
+     <br/>http://locahost:15672
+#### Modify ArkThor Core Engine Configuration
 
-### Deep Dive into DockerCompose.yml file
+
+# Deep Dive into DockerCompose.yml file
+
+***
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/f7f17bf5-56e8-4ba5-878d-199b5764f9f8)
 * The above snippet defines a service named **arkthorui** that runs the ArkThor user interface container.
@@ -166,3 +190,28 @@ As show in below screenshot.
 
 The above section defines the volumes and network for the services. Four volumes are defined: **AnalysesFiles**, **Database**, **ArkThorRule**, and ArkthorCoreConfig. These volumes are used to persist data or share files between the host machine and containers. 
 <br/>The nwarkthor network is created with the name "**nwarkthor**" to allow communication between the containers.
+
+# Logging
+To view the log run following command as needed
+* All logs <br/>
+  `docker-compose -f DockerCompose.yml logs`
+* ArkThor Core Engine logs<br/>
+  `docker-compose -f DockerCompose.yml logs arkthorcore`
+* ArkThor API Engine logs<br/>
+  `docker-compose -f DockerCompose.yml logs arkthorapi`
+* ArkThor Core UI logs<br/>
+  `docker-compose -f DockerCompose.yml logs arkthorui`
+* RabbitMQ logs<br/>
+  `docker-compose -f DockerCompose.yml logs rabbitmq`
+
+# Docker Images Registry
+
+***
+
+The ArkThor tool engines can be freely accessed and utilized as a product through Docker Hub. They are available at the provided URL, enabling users to leverage the capabilities of ArkThor for their needs.
+> https://hub.docker.com/r/arkthor/arkthor-ui <br/>
+> https://hub.docker.com/r/arkthor/arkthor-api <br/>
+> https://hub.docker.com/r/arkthor/arkthor-core <br/>
+
+# Deep Dive into ArkThor Core Engine Configuration file (config.json)
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/21978e91-2977-47ca-a26b-92b7b583b4f5)
