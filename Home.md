@@ -100,14 +100,15 @@ When a new network packet is captured, ArkThor's packet processing module will e
 ## Running ArkThor Product(without SSL/TLS)
 ### Linux
 #### With Out Proxy
-1. Get Docker Compose File to local host machine (With Default Configuration and Settings)
-   <br/> **`curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`**
-2. Run DockerCompose.yml file to bring ArkThor Product in live
-   <br/>**`docker-compose -f DockerCompose.yml up -d`**<br/>
+**1. Get Docker Compose File to local host machine (With Default Configuration and Settings)**
+   <br/> `curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`
+**2. Run DockerCompose.yml file to bring ArkThor Product in live**
+   <br/>`docker-compose -f DockerCompose.yml up -d`<br/>
+
 Above command will bring Multiple containers into existence, which includes ArkthorUI, ArkThorAPI and 3 containers of ArkThorCore engine. 
 As show in below screenshot.
 
 Moreover it will create a dedicated nwarkthor network of driver type "bridge", to allow cross container(ArkThor Engine) communication.<br/>
-3. Access ArkThor UI
-   <br/>**In the browser type [http://localhost:24297](http://localhost:24297)** and hit enter
-<br/>if you see below ArkThor Home, blah! ArkThor is UP and ready to perform Analysis of PCAP file, just drag and drop any archived pcap file on upload section of dashboard to start Analysis.
+**3. Access ArkThor UI**
+   <br/>In the browser type [http://localhost:24297](http://localhost:24297) and hit enter
+<br/><br/>if you see below ArkThor Home, blah! ArkThor is UP and ready to perform Analysis of PCAP file, just drag and drop any archived pcap file on upload section of dashboard to start Analysis.
