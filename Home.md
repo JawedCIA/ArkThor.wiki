@@ -86,3 +86,28 @@ The contributions of ArkThor to the field of cybersecurity are significant. The 
 1. **Machine Learning:** In the future, we will collect a dataset of labeled network traffic that includes various types of threats by using public datasets and creating our own by collecting traffic from the C3i network and labeling it based on the threat type. After obtaining the labeled dataset, we will train a machine learning model using one of the available algorithms, such as decision trees, random forests, or neural networks. The trained model will be integrated into ArkThor's core engine, allowing it to categorize threats using both rule-based and machine learning-based methods. 
 
 When a new network packet is captured, ArkThor's packet processing module will extract relevant features from the packet and send it to the rule parser. The rule parser will then apply the predefined rules and the machine learning model to categorize the threat. The categorization result will be passed to the APIs and then to the user interface, where it can be displayed and analyzed.
+
+# Installation
+## Requirements
+* Host: Linux with Docker engine and Docker Compose Plugin
+* Host Resources: Analysis of PCAP files is resources intensive process but to start with 
+  * RAM: 12 GB (minimum)
+  * Disk Space: 15GB (minimum)
+* Installing Docker Engine on UBUNTU
+  * [https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+* Installing Docker Compose Plugin
+  * [https://docs.docker.com/compose/install/linux/#install-using-the-repository](https://docs.docker.com/compose/install/linux/#install-using-the-repository)
+## Running ArkThor Product(without SSL/TLS)
+### Linux
+#### With Out Proxy
+1. Get Docker Compose File to local host machine (With Default Configuration and Settings)
+   <br/> **`curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`**
+2. Run DockerCompose.yml file to bring ArkThor Product in live
+   <br/>**`docker-compose -f DockerCompose.yml up -d`**<br/>
+Above command will bring Multiple containers into existence, which includes ArkthorUI, ArkThorAPI and 3 containers of ArkThorCore engine. 
+As show in below screenshot.
+
+Moreover it will create a dedicated nwarkthor network of driver type "bridge", to allow cross container(ArkThor Engine) communication.<br/>
+3. Access ArkThor UI
+   <br/>**In the browser type [http://localhost:24297](http://localhost:24297)** and hit enter
+<br/>if you see below ArkThor Home, blah! ArkThor is UP and ready to perform Analysis of PCAP file, just drag and drop any archived pcap file on upload section of dashboard to start Analysis.
