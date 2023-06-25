@@ -136,7 +136,10 @@ As show in below screenshot.
 **3. Access ArkThor**
    * ArkThor UI
    <br/>In the browser type [http://localhost:24297](http://localhost:24297) and hit enter
-<br/><br/>When you access the ArkThor Home page below, you'll find that ArkThor is up and running, fully prepared to perform comprehensive analysis of PCAP files. To initiate an analysis, simply navigate to the dashboard and effortlessly drag and drop any archived PCAP file into the designated upload section. Our advanced analysis engine will promptly process the file, providing you with valuable insights and detailed analysis of the captured network traffic.
+<br/><br/>When you access the ArkThor Home page below, you'll find that ArkThor is up and running, fully prepared to perform comprehensive analysis of PCAP files. To initiate an analysis, simply navigate to the dashboard and effortlessly drag and drop any archived PCAP file into the designated upload section. Our advanced analysis engine will promptly process the file, providing you with valuable insights and detailed analysis of the captured network 
+![Home_Page_Fresh](https://github.com/JawedCIA/ArkThor/assets/16477789/ebd2347c-f5b2-4260-b917-94e1bb964768)
+
+
   * ArkThor API
      <br/>http://localhost:33900
   * RabbitMQ
@@ -241,3 +244,42 @@ The ArkThor tool engines can be freely accessed and utilized as a product throug
 * **"threatfox_rule_update_to_Date"**: Define the start and end dates for updating rules from ThreatFox, a threat intelligence platform.
 
 These configuration settings allow customization and control over various aspects of ArkThor's behavior and integration with external components, ensuring optimal performance and functionality for the tool.
+# Refresh and Update Core Engine Module
+To Refresh/Update IP2ASN module or/and Fetch Latest ThreatFox arkThor rule please follow below steps.
+Open ArkThor Home Page->On Left Navigation Pane Under MISCELLANEOUS, Select Refresh
+Click on corresponding Action button for Component to trigger refresh, as shown in below screenshot
+<img width="959" alt="Refresh_Component" src="https://github.com/JawedCIA/ArkThor/assets/16477789/5259ab89-d03a-4b3e-8335-9442868a4ac7">
+
+# ArkThor Architect Workflow Diagram
+<img width="900" alt="(8) ArkThor-Architect" src="https://github.com/JawedCIA/ArkThor/assets/16477789/3f7c2ac4-1eac-45ee-b115-9ad57ba2fbfb">
+
+* **UI - The topmost layer of the ArkThor product**
+     * UI Layer provides end-users with a comprehensive set of information, enabling them to gain valuable insights into the threat categorization results.
+     * The user interface layer directly interacts with users, transmitting uploaded information to the layer immediately below (APIs) for further processing. 
+     * The user interface layer also retrieves information from the APIs layer and presents it to end-users in both visual and textual formats.
+
+The ArkThor user interface comprises several noteworthy features and functionalities, including:
+1. Dashboard
+1. Analysis Information
+1. Analysis Records
+1. Statistics for Measurement
+1. Real-time status tracking through the ArkThor Board
+1. A subscription service allowing users to receive periodic email notifications with executive summaries of threat categorization, cybersecurity, cyber defense, and new updates available in the ArkThor product.
+1. Allow user to Refresh/Update/Edit Core Engine Module as needed.
+
+* **API- The Middle Layer**
+
+In ArkThor, there are several APIs that have been developed using ASP.NET Core and C#. These APIs allow for the receipt of Pcap files, which are then stored in a database. Additionally, a physical copy of the Pcap file is created and stored on a share location. Finally, the SHA256 of the Pcap file is stored on RabbitMQ for CORE engine.
+
+The APIs are available in several different types, including POST, GET, and PUT. These APIs are designed to work with ArkThor and include functionality such as uploading JSON results, uploading Pcap files, uploading support files, updating status and threat type, retrieving measurements, creating file records, and more.
+
+By leveraging these APIs, users can easily integrate ArkThor into their existing workflows and gain access to its powerful analysis capabilities.
+
+* **APIs – Message broker**
+![RabbitMQ](https://github.com/JawedCIA/ArkThor/assets/16477789/9ecbd65d-a0a0-410b-a636-5caceb568de5)
+
+RabbitMQ is a popular open-source message broker that can be used to manage message queues, route messages between applications, and distribute work across multiple systems. It provides a reliable and scalable messaging system that can be integrated with various programming languages and frameworks.
+
+In ArkThor, RabbitMQ is used as a message broker in this project to alert CORE about uploaded pcap file for analysis. However, in future we can use this to manage the communication between different module /components of the ArkThor. For example, the Pcap files can be processed by a component that reads the files and extracts relevant features, and then sends the feature data to another component that applies machine learning algorithms(Future work) for threat categorization. RabbitMQ can be used to manage the message queues between these components, ensuring that messages are delivered reliably and efficiently.
+
+RabbitMQ can also be used to distribute work across multiple systems. For example, the machine learning algorithms(Future work) may require significant computational resources to process large volumes of data. RabbitMQ can be used to distribute the workload across multiple systems, ensuring that the processing is efficient and scalable.
