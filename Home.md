@@ -2,7 +2,7 @@
 Table of Contents
  * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
    * [Origin of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#origin-of-arkthor)
-   * [ArkThor in Simple Words](https://github.com/JawedCIA/ArkThor/wiki#arkthor-in-simple-words)
+   * [ArkThor Demystified](https://github.com/JawedCIA/ArkThor/wiki#ArkThor-Demystified)
 ***
 
 
@@ -31,7 +31,7 @@ Although we initially focused on simplicity, as the product evolved, we embraced
 
 **_- Mohammed Jawed (MD)_**
 
-# ArkThor in Simple Words 
+# ArkThor Demystified 
 ***
 
 The development of the ArkThor product was driven by the recognition of the vital importance of understanding Command and Control (C2) communications employed by attackers in the realm of cybersecurity. C2 communication serves as a prevalent technique utilized by malicious actors to exert control over compromised hosts and pilfer sensitive information. Accurate identification and categorization of network threats arising from C2 communication play a pivotal role in the prevention and mitigation of cyber attacks.
