@@ -1,9 +1,21 @@
 ***
 Table of Contents
  * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
-   * [Origin of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#origin-of-arkthor)
+   * [Uncovering the Birth of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#Uncovering-the-Birth-of-ArkThor)
    * [ArkThor Demystified](https://github.com/JawedCIA/ArkThor/wiki#ArkThor-Demystified)
    * [Executive Summary](https://github.com/JawedCIA/ArkThor/wiki#executive-summary)
+   * [Features and Contributions of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#features-and-contributions-of-arkthor)
+   * [Methodology](https://github.com/JawedCIA/ArkThor/wiki#methodology)
+   * [Installation](https://github.com/JawedCIA/ArkThor/wiki#installation)
+     * [Requirements](https://github.com/JawedCIA/ArkThor/wiki#requirements)
+     * [Running ArkThor Product(without SSL/TLS)](https://github.com/JawedCIA/ArkThor/wiki#running-arkthor-productwithout-ssltls)
+       * [Linux](https://github.com/JawedCIA/ArkThor/wiki#linux)
+   * [Deep Dive into DockerCompose.yml file](https://github.com/JawedCIA/ArkThor/wiki#modify-arkthor-core-engine-configuration)
+   * [Logging](https://github.com/JawedCIA/ArkThor/wiki#logging)
+   * [Docker Images Registry](https://github.com/JawedCIA/ArkThor/wiki#docker-images-registry)
+   * [Deep Dive into ArkThor Core Engine Configuration file (config.json)](https://github.com/JawedCIA/ArkThor/wiki#deep-dive-into-arkthor-core-engine-configuration-file-configjson)
+   * [Refresh and Update Core Engine Module](https://github.com/JawedCIA/ArkThor/wiki#refresh-and-update-core-engine-module)
+   * [ArkThor Architect Workflow Diagram](https://github.com/JawedCIA/ArkThor/wiki#arkthor-architect-workflow-diagram)
 ***
 
 
@@ -19,7 +31,7 @@ Additionally, the use of RabbitMQ in ArkThor allows for reliable communication b
 Key Words: _Cybersecurity, Threat categorization, Command-and-Control (C2) communication, Pcap files, Network security, Cyber-attacks, Threat detection, Threat mitigation, ArkThor, CORE Engine, Packet Processing, Rule Parser, Rule Authoring, Machine Learning, Microservice architecture, RabbitMQ, User interface, APIs, SQLite database, Containerization, Scapy, Python, rule-engine._
 
 
-# Origin of ArkThor
+# Uncovering the Birth of ArkThor
 ***
 
 The ArkThor product had a unique origin story, diverging from the conventional garage or basement narratives often associated with product development. Instead, its inception took place during the CSCD (Advanced Certification Program in Cyber Security and Cyber Defense) program, a capstone project organized by IIT-Kanpur in collaboration with Talent Sprint between 2022 and 2023.
