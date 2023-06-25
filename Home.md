@@ -3,6 +3,7 @@ Table of Contents
  * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
    * [Origin of ArkThor](https://github.com/JawedCIA/ArkThor/wiki#origin-of-arkthor)
    * [ArkThor Demystified](https://github.com/JawedCIA/ArkThor/wiki#ArkThor-Demystified)
+   * [Executive Summary](https://github.com/JawedCIA/ArkThor/wiki#executive-summary)
 ***
 
 
