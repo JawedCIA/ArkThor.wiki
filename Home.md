@@ -126,7 +126,8 @@ When a new network packet is captured, ArkThor's packet processing module will e
 * Installing Docker Compose Plugin
   * [https://docs.docker.com/compose/install/linux/#install-using-the-repository](https://docs.docker.com/compose/install/linux/#install-using-the-repository)
 ## Running ArkThor Product(without SSL/TLS)
-### Linux
+### Host- Linux or 
+### Windows with Docker Desktop (make sure docker is running as Linux container )
 #### With Out reverse Proxy
 **1. Get Docker Compose File to local host machine (With Default Configuration and Settings)**
    <br/> `curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`
@@ -159,11 +160,12 @@ As show in below screenshot.
   * RabbitMQ
      <br/>http://locahost:15672
 #### Modify ArkThor Core Engine Configuration
+Open ArkThor Home WebPage (http://localhost:24297) -> ->On Left Navigation Pane Under MISCELLANEOUS, Select "View/Edit Core Config" -> Update the configuration setting as appropriate -> Click on Save button
 
-![image](https://github.com/JawedCIA/ArkThor/assets/16477789/523b5667-8075-43be-af7a-1f9aed5a2a4a)
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/48bc6d55-7534-4605-93fc-3254655b6d2d)
 
-![image](https://github.com/JawedCIA/ArkThor/assets/16477789/2b0db4c3-642d-433b-a13a-0d76aaaee06e)
-
+Manually restart ArkThor Core Engine after the changes
+<br/> `docker-compose -f DockerCompose.yml restart arkthorcore`
 
 # Deep Dive into DockerCompose.yml file
 
@@ -187,17 +189,18 @@ As show in below screenshot.
   * **Database**: This mount volume include ArkThor SQLite (ArkThor.db) to persist data
 * It connects to the nwarkthor network. <br/>
 
-![image](https://github.com/JawedCIA/ArkThor/assets/16477789/173fe62e-fb94-4079-9390-ea142ecb92f7)
+<img width="960" alt="image" src="https://github.com/JawedCIA/ArkThor/assets/16477789/2db09fe5-7b9f-4ed4-bbf0-d095e912d155">
+
 * The arkthorcore service runs the ArkThor Core engine container. 
 * It uses the latest image from the arkthor/arkthor-core repository. 
 * The container restarts automatically if it fails. 
 * It is deployed with three replicas. 
 * It depends on both the arkthorapi and rabbitmq services. 
-* It mounts three volumes, AnalysesFiles, ArkThorRule, and ArkthorCoreConfig, to specific paths inside the container.
-  * **AnalysesFiles**: Uploaded PCAP files will get recreated under this folder so that CORE Engine can access this mapped volume for Analysis
-  * **ArkThorRule**: This mounted volume will contents all Analysis Threat Fox Rule files and it will shared by all instances of arkthorcore containers.
-  * **ArkthorCoreConfig**: This mount volume include configuration file(config.json) for arkthor core engine, Users have the flexibility to customize configuration values according to their requirements in order to exert control over the core engine. To ensure that the modifications made in the configuration file are reflected, it is necessary to update the configuration of the arkthorcore service accordingly. <br/>**Use below command to restart ArkthorCore service** after modification/update of config.json.
-  <br/> `docker-compose -f DockerCompose_local.yml restart arkthorcore`
+* It mounts ~~three~~ One volume, AnalysesFiles, ~~ArkThorRule~~ , and ~~ArkthorCoreConfig~~, to specific paths inside the container.
+  * **AnalysesFiles**: Uploaded PCAP files will get recreated under this folder so that CORE Engine can access this mapped volume for Analysis <br/>
+ ~~* **ArkThorRule**: This mounted volume will contents all Analysis Threat Fox Rule files and it will shared by all instances of arkthorcore <br/> containers.~~ <br/>
+ ~~* **ArkthorCoreConfig**: This mount volume include configuration file(config.json) for arkthor core engine, Users have the flexibility to customize configuration values according to their requirements in order to exert control over the core engine. To ensure that the modifications made in the configuration file are reflected, it is necessary to update the configuration of the arkthorcore service accordingly. <br/> **Use below command to restart ArkthorCore service** after modification/update of config.json.~~
+  
 * It connects to the nwarkthor network.
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/1625b3a7-28f0-4140-bd7d-bf6eb43f8a74)
@@ -207,7 +210,7 @@ As show in below screenshot.
 * Port 15672 inside the container is mapped to port 15672 on the host machine. 
 * It connects to the nwarkthor network.
 
-![image](https://github.com/JawedCIA/ArkThor/assets/16477789/e7fc7b58-38f1-4dc2-a282-ad068d1fee13)
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/db4b02c4-c16a-4268-ba22-a961777dd01b)
 
 The above section defines the volumes and network for the services. Four volumes are defined: **AnalysesFiles**, **Database**, **ArkThorRule**, and ArkthorCoreConfig. These volumes are used to persist data or share files between the host machine and containers. 
 <br/>The nwarkthor network is created with the name "**nwarkthor**" to allow communication between the containers.
@@ -301,3 +304,5 @@ RabbitMQ is a popular open-source message broker that can be used to manage mess
 In ArkThor, RabbitMQ is used as a message broker in this project to alert CORE about uploaded pcap file for analysis. However, in future we can use this to manage the communication between different module /components of the ArkThor. For example, the Pcap files can be processed by a component that reads the files and extracts relevant features, and then sends the feature data to another component that applies machine learning algorithms(Future work) for threat categorization. RabbitMQ can be used to manage the message queues between these components, ensuring that messages are delivered reliably and efficiently.
 
 RabbitMQ can also be used to distribute work across multiple systems. For example, the machine learning algorithms(Future work) may require significant computational resources to process large volumes of data. RabbitMQ can be used to distribute the workload across multiple systems, ensuring that the processing is efficient and scalable.
+
+* **CORE- The Heart of ArkThor product**
