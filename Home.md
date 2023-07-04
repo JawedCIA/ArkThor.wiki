@@ -306,3 +306,41 @@ In ArkThor, RabbitMQ is used as a message broker in this project to alert CORE a
 RabbitMQ can also be used to distribute work across multiple systems. For example, the machine learning algorithms(Future work) may require significant computational resources to process large volumes of data. RabbitMQ can be used to distribute the workload across multiple systems, ensuring that the processing is efficient and scalable.
 
 * **CORE- The Heart of ArkThor product**
+# ArkThor - End to End Workflow
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/7ade0307-bf12-4b3d-938c-ae467f67cfcf)
+
+* **1. User uploads Pcap file to the UI**
+     * The user selects a Pcap file from their local device and uploads it through the UI. 
+
+* **2. UI sends the Pcap file to the API**
+    * Once the user has uploaded the file, the UI sends it to the API for storage and analysis.
+    * The API provides a RESTful endpoint that accepts Pcap files as input.
+
+* **3. API saves the Pcap file in SQLLitedatabase and on local drive**
+    * Upon receiving the Pcap file, the API saves it in a shared directory for later use by CORE Engine. This directory can be specified in the configuration file of the API otherwise by default it will save at same location on API under “UploadedFiles” folder.
+    * The API also stores the file in a SQLLitedatabase table to keep track of all the files that have been analyzed. This table can contain information such as the file name, file size, upload date,UploadedBy, sha256 hash value, and the analysis status, C2 communication Countries, Threat type, Severity and much more data related to uploaded file.
+    * After saving the Pcap file, the API generates the sha256 hash value of the file and sends it to RabbitMQ as a message. This message serves as a notification to the core model that a new Pcap file is available for analysis.
+
+* **4. Core (Watcher Module) reads the sha256 from RabbitMQ**
+    * The Watcher module is a separate application or process that runs in the background, continuously listening to the RabbitMQ message queue for new tasks.
+* **5. Core (Watcher Module) picks the Pcap file for analysis**
+    * Upon receiving a new message containing the sha256 hash value, the Watcher module retrieves the corresponding Pcap file from the shared directory by matching the hash values and pass on to SCAPY for threat categorization.
+* **6. Core Engine analyzes the Pcap file for threat categorization**
+    * All necessary checks for validating the pcap are done first, after validation, the pcap is loaded with scapy. 
+    * Scapy runs first in stream mode to extract all the stream HTTP artifacts
+    * Scapy then runs in packet capture mode to extract UDP artifacts
+    * Once extracted, all component results are stored in their respective json
+    * The rule engine is now invoked by the watcher
+    * Rule engine then parses all the available rules and runs them over the generated json artifacts
+    * Results are aggregated and is given to aggregator which returns back with the valid threat family formulated by the rules. 
+    * The analysis results are formatted as a JSON object that contains the Pcap file SHA256, the threat type, MITRE att&ck technique, and any other relevant information such as the severity score, the analyzed time, and so on.
+
+* **7. Core Engine submits the JSON object to the API as well as Status**
+    * Once the analysis is complete, the core engine sends the JSON object containing the analysis results to the API through a RESTful endpoint.
+* **8. The API saves the JSON object in a SQLLite database table for later retrieval based on SHA256 of uploaded file.**
+* **9. UI fetches the analysis results from the API and displays the results to the user.**
+    * The UI retrieves the analysis results from the API through a RESTful endpoint by passing SHA256 of file.
+    * The UI parses the JSON object and displays the analysis results to the user in a user-friendly format, such as a table or a chart.
+    * The user can interact with the UI to view the analysis results of different Pcap files, filter the results based on different criteria, or export the results to a PDF file and view measurements.
+
+# ArkThor - Deep Dive
