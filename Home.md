@@ -344,3 +344,70 @@ RabbitMQ can also be used to distribute work across multiple systems. For exampl
     * The user can interact with the UI to view the analysis results of different Pcap files, filter the results based on different criteria, or export the results to a PDF file and view measurements.
 
 # ArkThor - Deep Dive
+## 1. Dashboard
+The ArkThor product have a dashboard as the primary interface, providing users with an overview of their measurements, such as the number of files queued, the total number of files submitted for threat categorization, the number of files analyzed by the ArkThor core engine, and the number of distinct threats categorized by the engine.
+
+Additionally, users can search through the internal database for threats and upload files for threat categorization using select file as well as the drag-and-drop feature.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/f5a4f334-5f89-4721-8b3a-8dc1e6bc1057)
+
+The dashboard will also display the latest top 10 analysis records, each with unique properties, and users can navigate to view more detailed file analysis information. 
+
+The file upload process will involve an internal check against criteria such as file extension, size limit, and file signature, followed by passing the file properties to the ArkThor APIs for storage in an internal SQLlite Database and a copy of the file will be created in the drop location and SH256 of the uploaded file will be pushed to RabbitMQ Queue. The core engine will then pick up the file for threat categorization using custom rules as well as machine learning. 
+
+Additionally, users can switch the table displaying the latest top 10 files analysis track records to real-time mode for auto-updating every 5 minutes using ON/OFF switch.
+
+Other functionalities of the ArkThor product can be accessed through the left navigation.
+
+## 2. Left Navigation Pane
+Using Left navigation Pane use can access --TBD--
+
+<img width="200" height="500" alt="(8) ArkThor-Architect" src="https://github.com/JawedCIA/ArkThor/assets/16477789/c5c2f4fc-df45-48ce-b21d-766beff7558a">
+
+## 3. Analysis Information
+ArkThor users can access a comprehensive analysis report of the analyzed file from various pages, including the Dashboard, Records, or ArkThor Live Tracking Board.
+-- Image --
+
+To make it easier to understand the information included in this report, the webpage is divided into three different sections.
+
+The top section displays critical information about the analyzed file, such as its final status, threat category type, and threat severity.
+
+The right section includes informative details such as the SHA-256 of the analyzed file, All Threat Type Identified in Analyzed file by ArkThor Core Engine,  the user who submitted the file for analysis, the file upload time, the analysis report completion time by the Core Engine, the RAW analyzed file (which can be downloaded by the user), the final JSON analyzed result (available for user to download locally by selecting), and the ability to select similar threat category files from the internal ArkThor database. Additionally, users can view precise information on the MITRE ATT&CK techniques used by the attacker in C2 communication.
+
+The middle section is divided into three subsections, each containing critical information relevant to the analyzed file. The first subsection, "C2 Communication Flow," displays all the communication dots on a flow diagram from the attacker to the target. The second subsection, "Affected Countries," includes a list of country names affected by the output threat category, with respective flags for better presentation. The third subsection displays the names of the countries and their corresponding flags involved in C2 communication.
+
+Furthermore, users can download all this information as a PDF file by selecting the download icon located in the top right corner of the page.
+
+## 4. Analysis Record
+The ArkThor product's Analysis Records feature offers a powerful functionality for users to access their analyzed records.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/7aa64d44-09a3-48b0-bf7e-5176f374c3a1)
+
+It can be easily accessed from the left navigation pane of the ArkThor Home page. This feature allows users to search for records based on upload date range, making it simple to locate the records they require. The results are displayed in a convenient tabular format, showcasing essential properties of the records, which helps users quickly identify the relevant records they need. By selecting a record, users can view more detailed information about that specific record. This feature offers a comprehensive view of the analyzed records and streamlines the record retrieval process for maximum efficiency.
+
+## 5. Statistics - Measurement
+In the ArkThor product, we have developed a Statistics or Measurement page that showcases valuable Key Performance Indicators (KPIs) through the use of Pie Charts, Bar Graphs, and Knobs.
+
+![Graph](https://github.com/JawedCIA/ArkThor/assets/16477789/9b283bc0-ff30-4629-8415-a3a4788cca31)
+
+These visual aids help provide insightful and meaningful data to organizations based on the analysis records available in the ArkThor database. By presenting data in a clear and concise manner, users can quickly interpret and identify patterns and trends that can help them make informed decisions. 
+The data available on the Statistics or Measurement page in the ArkThor product is sourced from the ArkThor APIs, but organizations are not limited to only using these visualizations. 
+
+If preferred, organizations can utilize other available tools such as Kibana, Grafana, or other data visualization platforms to analyze the data available in the ArkThor database. The goal of ArkThor is to provide a comprehensive and flexible cybersecurity solution that can integrate with existing systems and tools, and the inclusion of APIs and the ability to export data is designed to facilitate this flexibility. 
+
+Therefore, organizations can choose the best approach for their unique needs and use the data as they see fit.
+
+## 6. Track Live Status (ArkThor Board)
+The ArkThor product also features a dedicated page called the "ArkThor Board," which provides users with valuable insights into the analysis of files using the ArkThor system. This feature was developed with the idea that organizations may want to display all relevant information on a big screen for easy viewing and monitoring. The ArkThor Board is designed to show analysis information in real-time, with automatic refresh every 180 seconds (configurable).
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/b4ad7c81-8917-41d6-9bc0-54a792a5921d)
+
+To ensure the best visual appearance and usability, the ArkThor Board includes various indicators and visualizations that make it easy for users to quickly interpret and understand the data being presented, whether on a big screen or a mobile device.
+
+The inclusion of these features enhances the overall value and usefulness of the ArkThor product, allowing organizations to stay on top of their cybersecurity posture with ease and efficiency.
+
+Additionally, The ArkThor Board also includes information on the current status of different ArkThor Engine's modules. This information helps users to understand whether the system is online or offline and whether any specific modules require attention.
+
+###  ArkThor Board Card Notation
+
+
