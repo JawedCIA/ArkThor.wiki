@@ -406,8 +406,30 @@ To ensure the best visual appearance and usability, the ArkThor Board includes v
 
 The inclusion of these features enhances the overall value and usefulness of the ArkThor product, allowing organizations to stay on top of their cybersecurity posture with ease and efficiency.
 
-Additionally, The ArkThor Board also includes information on the current status of different ArkThor Engine's modules. This information helps users to understand whether the system is online or offline and whether any specific modules require attention.
+Additionally, The ArkThor Board also includes information on the current state of different ArkThor Engine/modules. This information helps users to understand whether the system is online or offline and whether any specific modules require attention.
 
-###  ArkThor Board Card Notation
+### 6.1 ArkThor Board Card Notation
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/3c2d8686-1295-4ac6-a4b2-ec7747b0248d)
 
+## 7. Subscribe 
+The Subscribe feature in ArkThor product allows users to receive periodic email notifications that contain an executive summary of threat categorization, cyber security, and cyber defense. This feature provides users with valuable information about the current state of cyber threats and helps them stay up-to-date with the latest developments in the field.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/d40031c6-b862-4b34-a6e0-a53bbdcf2669)
+
+By subscribing to this feature, users can ensure that they receive timely and relevant information about the latest threats and vulnerabilities, as well as updates to the ArkThor product itself. The email notifications contain a concise summary of the most important information, making it easy for users to quickly scan and digest the information without having to spend a lot of time reading lengthy reports.
+
+Users can easily manage their subscription preferences, including the frequency and content of the email notifications they receive. They can choose to receive notifications daily, weekly, or monthly, depending on their preferences and the level of information they require.
+
+The Subscribe feature is a valuable tool for anyone who wants to stay informed about the latest developments in cyber security and cyber defense. Whether you are an IT professional, a security analyst, or a business owner, this feature provides you with the information you need to protect your systems and stay ahead of emerging threats.
+
+## 7. Core Control- Refresh
+It is accessible under MISCELLANEOUS -> Core Control -> Refresh
+
+* Users can utilize the ArkThor feature to update the IP2ASN Database of the Core Engine with the most recent IP address information available from the open-source database located at [https://iptoasn.com/](https://iptoasn.com/). 
+
+* Additionally, users can employ this feature to retrieve the latest IOC database from threatfox MISP. By simply clicking the refresh button, ArkThor will obtain the most up-to-date IOC details from threatfox and convert them into arkthorule, which will be utilized during file analysis.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/2d5b26ba-4443-4df4-9796-f378e7d90dc3)
+
+## 8. Core Control- View/Edit Core Config
 
