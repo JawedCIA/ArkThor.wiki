@@ -445,5 +445,31 @@ _Note: If you have modified the values of the "threatfox_rule_update_from_date" 
 For any other changes in the key values, it is recommended to restart the Core Engine service using Docker Compose.
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/4c51a48a-b93f-46b9-8a56-60e9ecd94b0c)
 
+## APIs
+APIs Swagger is accessible in browser: http://localhost:33900/swagger/index.html
 
+In ArkThor, there are several APIs that have been developed using ASP.NET Core and C#. These APIs allow for the receipt of Pcap files, which are then stored in a database. Additionally, a physical copy of the Pcap file is created and stored on a share location. Finally, the SHA256 of the Pcap file is stored on RabbitMQ for CORE engine.
+
+The APIs are available in several different types, including POST, GET, and PUT. These APIs are designed to work with ArkThor and include functionality such as uploading JSON results, uploading Pcap files, uploading support files, updating status and threat type, retrieving measurements, creating file records, and more.
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/139bebd4-4889-4345-8b18-ea6aa001d265)
+
+By leveraging these APIs, users can easily integrate ArkThor into their existing workflows and gain access to its powerful analysis capabilities.
+
+## Database
+ArkThor utilizes a SQLite database to store all pertinent information on uploaded Pcap files, which it treats as assets.
+
+**The system presently includes two separate databases:**
+
+**1. FilesRecord**, which stores both the information on the uploaded Pcap file and its corresponding analyzed results, and 
+
+**2. SupportFile**, which contains information on all intermediate analyzed results files associated with each Pcap file.
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/3d97914d-b707-46d2-8417-8c02f2c8f2ca)
+
+## Core Engine
+----- TBD --------
+
+## Contact
+http://localhost:24297/Home/Contacts
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/495b2b28-36fa-43d2-860d-84ed84922913)
 
