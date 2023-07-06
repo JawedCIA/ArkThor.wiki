@@ -29,10 +29,10 @@ Table of Contents
        * [7. Subscribe](https://github.com/JawedCIA/ArkThor/wiki#7-subscribe)
        * [8. Core Control- Refresh](https://github.com/JawedCIA/ArkThor/wiki#8-core-control--refresh)
        * [9. Core Control- View/Edit Core Configl- Refresh](https://github.com/JawedCIA/ArkThor/wiki#9-core-control--viewedit-core-config)
-     * [APIs]- Refresh](https://github.com/JawedCIA/ArkThor/wiki#apis)
-     * [Database]- Refresh](https://github.com/JawedCIA/ArkThor/wiki#database)
-     * [Core Engine]- Refresh](https://github.com/JawedCIA/ArkThor/wiki#core-engine)
- * [Contact]- Refresh](https://github.com/JawedCIA/ArkThor/wiki#contact)
+     * [APIs](https://github.com/JawedCIA/ArkThor/wiki#apis)
+     * [Database](https://github.com/JawedCIA/ArkThor/wiki#database)
+     * [Core Engine](https://github.com/JawedCIA/ArkThor/wiki#core-engine)
+ * [Contact](https://github.com/JawedCIA/ArkThor/wiki#contact)
 
 
 
