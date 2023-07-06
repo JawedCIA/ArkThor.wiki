@@ -344,7 +344,8 @@ RabbitMQ can also be used to distribute work across multiple systems. For exampl
     * The user can interact with the UI to view the analysis results of different Pcap files, filter the results based on different criteria, or export the results to a PDF file and view measurements.
 
 # ArkThor - Deep Dive
-## 1. Dashboard
+## UI
+### 1. Dashboard
 The ArkThor product have a dashboard as the primary interface, providing users with an overview of their measurements, such as the number of files queued, the total number of files submitted for threat categorization, the number of files analyzed by the ArkThor core engine, and the number of distinct threats categorized by the engine.
 
 Additionally, users can search through the internal database for threats and upload files for threat categorization using select file as well as the drag-and-drop feature.
@@ -359,14 +360,16 @@ Additionally, users can switch the table displaying the latest top 10 files anal
 
 Other functionalities of the ArkThor product can be accessed through the left navigation.
 
-## 2. Left Navigation Pane
-Using Left navigation Pane use can access --TBD--
+### 2. Left Navigation Pane
+The Left Navigation Pane in the ArkThor Tool offers users access to various features provided by the tool. This pane is consistent throughout the ArkThor Tool webpage, allowing users to easily navigate between different features. It provides flexibility to the end user, enabling them to move seamlessly from one feature to another.
+
+Furthermore, users have the option to collapse the left navigation pane for their convenience. This feature allows users to maximize their workspace or focus on specific areas of the tool without the distraction of the navigation pane.
 
 <img width="200" height="500" alt="(8) ArkThor-Architect" src="https://github.com/JawedCIA/ArkThor/assets/16477789/c5c2f4fc-df45-48ce-b21d-766beff7558a">
 
-## 3. Analysis Information
+### 3. Analysis Information
 ArkThor users can access a comprehensive analysis report of the analyzed file from various pages, including the Dashboard, Records, or ArkThor Live Tracking Board.
--- Image --
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/b26ec498-da3a-476f-abef-7cf79e6e0150)
 
 To make it easier to understand the information included in this report, the webpage is divided into three different sections.
 
@@ -378,14 +381,14 @@ The middle section is divided into three subsections, each containing critical i
 
 Furthermore, users can download all this information as a PDF file by selecting the download icon located in the top right corner of the page.
 
-## 4. Analysis Record
+### 4. Analysis Record
 The ArkThor product's Analysis Records feature offers a powerful functionality for users to access their analyzed records.
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/7aa64d44-09a3-48b0-bf7e-5176f374c3a1)
 
 It can be easily accessed from the left navigation pane of the ArkThor Home page. This feature allows users to search for records based on upload date range, making it simple to locate the records they require. The results are displayed in a convenient tabular format, showcasing essential properties of the records, which helps users quickly identify the relevant records they need. By selecting a record, users can view more detailed information about that specific record. This feature offers a comprehensive view of the analyzed records and streamlines the record retrieval process for maximum efficiency.
 
-## 5. Statistics - Measurement
+### 5. Statistics - Measurement
 In the ArkThor product, we have developed a Statistics or Measurement page that showcases valuable Key Performance Indicators (KPIs) through the use of Pie Charts, Bar Graphs, and Knobs.
 
 ![Graph](https://github.com/JawedCIA/ArkThor/assets/16477789/9b283bc0-ff30-4629-8415-a3a4788cca31)
@@ -397,7 +400,7 @@ If preferred, organizations can utilize other available tools such as Kibana, Gr
 
 Therefore, organizations can choose the best approach for their unique needs and use the data as they see fit.
 
-## 6. Track Live Status (ArkThor Board)
+### 6. Track Live Status (ArkThor Board)
 The ArkThor product also features a dedicated page called the "ArkThor Board," which provides users with valuable insights into the analysis of files using the ArkThor system. This feature was developed with the idea that organizations may want to display all relevant information on a big screen for easy viewing and monitoring. The ArkThor Board is designed to show analysis information in real-time, with automatic refresh every 180 seconds (configurable).
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/b4ad7c81-8917-41d6-9bc0-54a792a5921d)
@@ -408,10 +411,10 @@ The inclusion of these features enhances the overall value and usefulness of the
 
 Additionally, The ArkThor Board also includes information on the current state of different ArkThor Engine/modules. This information helps users to understand whether the system is online or offline and whether any specific modules require attention.
 
-### 6.1 ArkThor Board Card Notation
+#### 6.1 ArkThor Board Card Notation
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/3c2d8686-1295-4ac6-a4b2-ec7747b0248d)
 
-## 7. Subscribe 
+### 7. Subscribe 
 The Subscribe feature in ArkThor product allows users to receive periodic email notifications that contain an executive summary of threat categorization, cyber security, and cyber defense. This feature provides users with valuable information about the current state of cyber threats and helps them stay up-to-date with the latest developments in the field.
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/d40031c6-b862-4b34-a6e0-a53bbdcf2669)
@@ -422,7 +425,7 @@ Users can easily manage their subscription preferences, including the frequency 
 
 The Subscribe feature is a valuable tool for anyone who wants to stay informed about the latest developments in cyber security and cyber defense. Whether you are an IT professional, a security analyst, or a business owner, this feature provides you with the information you need to protect your systems and stay ahead of emerging threats.
 
-## 7. Core Control- Refresh
+### 8. Core Control- Refresh
 It is accessible under MISCELLANEOUS -> Core Control -> Refresh
 
 * Users can utilize the ArkThor feature to update the IP2ASN Database of the Core Engine with the most recent IP address information available from the open-source database located at [https://iptoasn.com/](https://iptoasn.com/). 
@@ -431,5 +434,16 @@ It is accessible under MISCELLANEOUS -> Core Control -> Refresh
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/2d5b26ba-4443-4df4-9796-f378e7d90dc3)
 
-## 8. Core Control- View/Edit Core Config
+### 9. Core Control- View/Edit Core Config
+We have introduced the "config.json" file in the CORE engine to enable users to have control over its configuration. This file allows users to customize the behavior of the CORE engine, such as running it as a standalone tool or converting threatfox OIC to ArkThor rules within a specified timeframe, among other functionalities. 
+
+You can find detailed explanations about these features in the "Deep Dive into ArkThor Core Engine Configuration File" section.
+To access this feature, navigate to the left navigation pane, go to MISCELLANEOUS, select Core Control, and then choose View/Edit Core Config. After making the necessary edits or updates, click the SAVE button to apply the changes to the CORE engine.
+
+_Note: If you have modified the values of the "threatfox_rule_update_from_date" or/and "threatfox_rule_update_from_date" keys, please ensure to select the "refresh ThreatFox Rule" component in the previous section to download or update the rules._
+
+For any other changes in the key values, it is recommended to restart the Core Engine service using Docker Compose.
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/4c51a48a-b93f-46b9-8a56-60e9ecd94b0c)
+
+
 
