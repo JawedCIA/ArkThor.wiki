@@ -126,8 +126,8 @@ When a new network packet is captured, ArkThor's packet processing module will e
 * Installing Docker Compose Plugin
   * [https://docs.docker.com/compose/install/linux/#install-using-the-repository](https://docs.docker.com/compose/install/linux/#install-using-the-repository)
 ## Running ArkThor Product(without SSL/TLS)
-### Host- Linux or 
-### Windows with Docker Desktop (make sure docker is running as Linux container )
+### Host- Linux 
+ Following section is also application to Windows host with Docker Desktop (make sure docker is running as Linux container )
 #### With Out reverse Proxy
 **1. Get Docker Compose File to local host machine (With Default Configuration and Settings)**
    <br/> `curl -O https://raw.githubusercontent.com/JawedCIA/ArkThor/master/Arkthor/Docker/Linux/DockerCompose.yml`
