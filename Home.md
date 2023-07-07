@@ -154,8 +154,7 @@ When a new network packet is captured, ArkThor's packet processing module will e
 <br/>**2. Run DockerCompose.yml file to bring ArkThor Product in live**
    <br/>`docker-compose -f DockerCompose.yml up -d`<br/>
 
-Above command will bring Multiple containers into existence, which includes ArkthorUI, ArkThorAPI and 3 containers of ArkThorCore engine. 
-As show in below screenshot.
+The above command will create multiple containers, including ArkthorUI, ArkThorAPI, and three containers of ArkThorCore engine. You can refer to the screenshot below to see the containers in action.
 ![Screenshot from 2023-06-25 18-48-13](https://github.com/JawedCIA/ArkThor/assets/16477789/245448cc-bbb8-429f-a654-12cc55189c32)
 
 * Containers:
