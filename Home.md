@@ -208,8 +208,8 @@ Retrieve the necessary files from the ArkThor repository by executing the follow
 `curl -LO https://github.com/JawedCIA/ArkThor/raw/master/Arkthor/Docker/Linux/arkthorDockerCompose.zip`
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/786028d6-0025-43f6-895f-7d209d0be77f)
 
-Unzip the downloaded zip file,
-unzip arkthorDockerCompose.zip -d .
+Unzip the downloaded zip file,<br/>
+`unzip arkthorDockerCompose.zip -d .`
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/4d690120-3ffc-4cdd-a66a-51bb4b7675f0)
 
@@ -219,22 +219,22 @@ The downloaded ZIP file includes:
 * **nginx.conf**: Nginx configuration file for TLS (Transport Layer Security).
 
 #### Running Docker Compose:
-Deploy the ArkThor containers using Docker Compose by running the following command:
+Deploy the ArkThor containers using Docker Compose by running the following command: <br/>
 `docker-compose -f DockerCompose-nginx-https.yml up -d`
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/e9aa8d65-ff48-4a51-9e02-29acd85726b8)
 This command will bring up the required containers and establish the necessary network connections.
 
 #### [Optional]Configuring Host Entries
-To access the ArkThor product using custom URLs(as we are using self signed cert), update the host entries on the system. Open the "/etc/hosts" file with administrative privileges and add the following entries:
-`127.0.0.1  arkthor.local`
-`127.0.0.1  api.arkthor.local`
-`127.0.0.1  rabbitmq.arkthor.local`
+To access the ArkThor product using custom URLs(as we are using self signed cert), update the host entries on the system. Open the "/etc/hosts" file with administrative privileges and add the following entries:<br/>
+`127.0.0.1  arkthor.local` <br/>
+`127.0.0.1  api.arkthor.local` <br/>
+`127.0.0.1  rabbitmq.arkthor.local` <br/>
 
 These entries map the custom URLs to the loopback address on the local machine.
 
 #### Accessing the ArkThor Product:
-Once the setup is complete, the ArkThor product can be accessed securely using the following URL:
+Once the setup is complete, the ArkThor product can be accessed securely using the following URL:<br/>
 `https://arkthor.local`
 
 Please note that as the self-signed certificate is being used, web browsers may display a warning. Accept the warning to proceed and continue using the ArkThor product securely.
