@@ -191,6 +191,53 @@ Open ArkThor Home WebPage (http://localhost:24297) -> ->On Left Navigation Pane 
 Manually restart ArkThor Core Engine after the changes
 <br/> `docker-compose -f DockerCompose.yml restart arkthorcore`
 
+## Running ArkThor Product(with SSL/TLS)
+Following section outlines the steps to run the ArkThor product with SSL (Secure Sockets Layer) configuration and Nginx as a reverse proxy. A self-signed certificate is used for SSL, and the necessary files and configurations are provided in the ArkThor repository. The section also guides the process of updating the host entry for a custom URL and accessing the ArkThor product securely.
+
+To ensure secure communication between clients and the ArkThor system, SSL encryption is implemented using a self-signed certificate. Additionally, Nginx is utilized as a reverse proxy to efficiently manage incoming requests.
+
+### Prerequisites:
+* **Docker is installed and configured on the target system.**
+* **The ArkThor repository is accessible.**
+
+### Setting up SSL and Nginx Reverse Proxy:
+#### Downloading the Required Files:
+Retrieve the necessary files from the ArkThor repository by executing the following command,
+
+`curl -LO https://github.com/JawedCIA/ArkThor/raw/master/Arkthor/Docker/Linux/arkthorDockerCompose.zip`
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/786028d6-0025-43f6-895f-7d209d0be77f)
+
+Unzip the downloaded zip file,
+unzip arkthorDockerCompose.zip -d .
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/4d690120-3ffc-4cdd-a66a-51bb4b7675f0)
+
+The downloaded ZIP file includes:
+* **DockerCompose-nginx-https.yml**: Docker Compose configuration file for deploying the ArkThor system with Nginx and SSL.
+* **Cert folder**: Contains the self-signed certificates required for SSL encryption.
+* **nginx.conf**: Nginx configuration file for TLS (Transport Layer Security).
+
+#### Running Docker Compose:
+Deploy the ArkThor containers using Docker Compose by running the following command:
+`docker-compose -f DockerCompose-nginx-https.yml up -d`
+
+![image](https://github.com/JawedCIA/ArkThor/assets/16477789/e9aa8d65-ff48-4a51-9e02-29acd85726b8)
+This command will bring up the required containers and establish the necessary network connections.
+
+#### [Optional]Configuring Host Entries
+To access the ArkThor product using custom URLs(as we are using self signed cert), update the host entries on the system. Open the "/etc/hosts" file with administrative privileges and add the following entries:
+`127.0.0.1  arkthor.local`
+`127.0.0.1  api.arkthor.local`
+`127.0.0.1  rabbitmq.arkthor.local`
+
+These entries map the custom URLs to the loopback address on the local machine.
+
+#### Accessing the ArkThor Product:
+Once the setup is complete, the ArkThor product can be accessed securely using the following URL:
+`https://arkthor.local`
+
+Please note that as the self-signed certificate is being used, web browsers may display a warning. Accept the warning to proceed and continue using the ArkThor product securely.
+
 # Deep Dive into DockerCompose.yml file
 
 ***
