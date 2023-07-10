@@ -223,6 +223,7 @@ Deploy the ArkThor containers using Docker Compose by running the following comm
 `docker-compose -f DockerCompose-nginx-https.yml up -d`
 
 ![image](https://github.com/JawedCIA/ArkThor/assets/16477789/e9aa8d65-ff48-4a51-9e02-29acd85726b8)
+
 This command will bring up the required containers and establish the necessary network connections.
 
 #### [Optional]Configuring Host Entries
