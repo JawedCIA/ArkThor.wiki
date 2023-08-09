@@ -1,4 +1,5 @@
-# ArkThor is live
+# ArkThor(Threat Categorization Based on Malware’s C2 Communication) is live
+
 
 The ArkThor Tool is now live, offering users full functionality to explore its features and capabilities.
 
