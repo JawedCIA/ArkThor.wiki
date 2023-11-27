@@ -3,7 +3,8 @@
 
 The ArkThor Tool is now live, offering users full functionality to explore its features and capabilities.
 
-https://arkthor.com/
+http://arkthor.westeurope.cloudapp.azure.com
+
 ***
 Table of Contents
  * [ArkThor](https://github.com/JawedCIA/ArkThor/wiki#ArkThor)
